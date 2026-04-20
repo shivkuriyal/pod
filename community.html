@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community — Squads, Pledges & Field Reports | Animal Population Crisis</title>
+  <meta name="description" content="Join conservation squads, make pledges, volunteer, connect with mentors, and submit wildlife sightings.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/community.css">
+</head>
+<body>
+  <nav class="main-nav"><a href="index.html" class="nav-logo"><span class="logo-icon">🌍</span> Animal Population <span>Crisis</span></a><div class="nav-links"><a href="index.html">Home</a><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a><a href="community.html">Community</a></div><div class="nav-xp"><span>⚡</span> <span class="xp-val">450</span> XP</div><button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button></nav>
+
+  <section class="community-hero"><div class="container"><span class="badge badge-green">🤝 COMMUNITY</span><h1>Find Your <span class="text-gradient">Tribe</span></h1><p>Connect with fellow conservationists, form squads, make pledges, and report wildlife sightings from campus.</p></div></section>
+
+  <!-- Squad Builder -->
+  <section class="section squad-section" id="squads">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-ice">🛡️ IMPACT SQUADS</span><h2>Build Your <span class="text-ice">Conservation Squad</span></h2><p>Form teams to tackle challenges together and amplify your impact.</p></div>
+      <div class="squad-layout">
+        <div>
+          <h3 style="margin-bottom:1.5rem;">Active Squads</h3>
+          <div class="squads-list" id="squads-list"></div>
+        </div>
+        <div class="create-squad animate-on-scroll">
+          <h3>➕ Create a New Squad</h3>
+          <div class="form-group"><label>Squad Name</label><input class="form-input" id="squad-name" placeholder="e.g. Forest Guardians"></div>
+          <div class="form-group"><label>Mission Focus</label>
+            <select class="form-input" id="squad-focus">
+              <option>🌳 Forest Conservation</option>
+              <option>🌊 Marine Protection</option>
+              <option>🦁 Predator Preservation</option>
+              <option>🐦 Bird Watching & Research</option>
+              <option>🌱 Habitat Restoration</option>
+              <option>📸 Wildlife Photography</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Description</label><textarea class="form-input" id="squad-desc" placeholder="What will your squad focus on?" style="min-height:80px;"></textarea></div>
+          <div class="form-group"><label>Max Members</label><input class="form-input" id="squad-max" type="number" value="8" min="2" max="20"></div>
+          <button class="btn btn-primary" style="width:100%" onclick="createSquad()">🚀 Create Squad</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pledge Wall -->
+  <section class="section pledge-section" id="pledges">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-gold">✋ PLEDGE WALL</span><h2>Make Your <span class="text-gold">Conservation Pledge</span></h2><p>Public commitments create accountability. Add yours and inspire others.</p></div>
+      <div class="pledge-stats">
+        <div class="pledge-stat"><div class="num" id="pledge-count">0</div><div class="label">Total Pledges</div></div>
+        <div class="pledge-stat"><div class="num">89</div><div class="label">Species Protected</div></div>
+        <div class="pledge-stat"><div class="num">342</div><div class="label">Active Members</div></div>
+      </div>
+      <div class="pledge-wall-grid" id="pledge-wall"></div>
+      <div class="pledge-form-container animate-on-scroll">
+        <h3>Make Your Pledge</h3>
+        <div class="pledge-form-inline">
+          <input class="form-input" id="pledge-input" placeholder="I pledge to... (e.g. reduce plastic use by 80%)">
+          <button class="btn btn-gold" onclick="addPledge()">✋ Pledge</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Volunteer Map -->
+  <section class="section volunteer-section" id="volunteer">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-green">📍 VOLUNTEER</span><h2>Volunteer <span class="text-gradient">Opportunities</span></h2><p>Find ways to contribute on campus and beyond.</p></div>
+      <div class="volunteer-layout">
+        <div class="volunteer-map animate-on-scroll" id="volunteer-map"></div>
+        <div class="volunteer-list" id="volunteer-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mentor Connect -->
+  <section class="section mentor-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-ice">🎓 MENTORS</span><h2>Connect with <span class="text-ice">Experts</span></h2><p>Get guidance from wildlife researchers, conservationists, and field experts.</p></div>
+      <div class="mentors-grid" id="mentors-grid"></div>
+    </div>
+  </section>
+
+  <!-- Field Reports -->
+  <section class="section field-section" id="field-reports">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-coral">📍 FIELD REPORTS</span><h2>Report a Wildlife <span class="text-coral">Sighting</span></h2><p>Help us build a campus biodiversity map by submitting your wildlife sightings.</p></div>
+      <div class="field-layout">
+        <div class="sighting-map animate-on-scroll" id="sighting-map"></div>
+        <div class="report-form animate-on-scroll">
+          <h3>📸 Submit a Sighting</h3>
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('photo-input').click()">
+            <div class="upload-icon">📷</div>
+            <p>Click to upload a photo</p>
+            <p style="font-size:0.75rem;margin-top:0.3rem;">JPG, PNG up to 10MB</p>
+            <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="previewPhoto(this)">
+          </div>
+          <div class="form-group"><label>Species Name</label><input class="form-input" id="sight-species" placeholder="e.g. Common Kingfisher"></div>
+          <div class="form-group"><label>Location on Campus</label><input class="form-input" id="sight-location" placeholder="e.g. Near the library pond"></div>
+          <div class="form-group"><label>Date & Time</label><input class="form-input" id="sight-time" type="datetime-local"></div>
+          <div class="form-group"><label>Notes</label><textarea class="form-input" id="sight-notes" placeholder="Behaviour observed, group size, special features..."></textarea></div>
+          <button class="btn btn-coral" style="width:100%" onclick="submitSighting()">📍 Submit Sighting</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sightings Log -->
+  <section class="section log-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-green">📋 SIGHTINGS LOG</span><h2>Campus <span class="text-gradient">Biodiversity Log</span></h2></div>
+      <div class="sightings-log" id="sightings-log"></div>
+    </div>
+  </section>
+
+  <!-- Campus Eco Score -->
+  <section class="eco-section">
+    <div class="container">
+      <div class="eco-card animate-on-scroll">
+        <div class="eco-score-circle" style="--score-deg:248deg;"><div class="eco-score-num" id="eco-score">69</div></div>
+        <h3>Campus Eco-Score</h3>
+        <p style="font-size:0.9rem;color:var(--text-secondary);margin:0.5rem 0 1.5rem;">Your university's collective conservation impact score</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;">
+          <div><div style="font-size:1.3rem;font-weight:700;color:var(--forest-green-light);">342</div><div style="font-size:0.75rem;color:var(--text-muted);">Active Members</div></div>
+          <div><div style="font-size:1.3rem;font-weight:700;color:var(--amber-gold);">89</div><div style="font-size:0.75rem;color:var(--text-muted);">Challenges Done</div></div>
+          <div><div style="font-size:1.3rem;font-weight:700;color:var(--ice-blue);">47</div><div style="font-size:0.75rem;color:var(--text-muted);">Species Spotted</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>🌍 Animal Population Crisis</h3><p>A student-led campaign to protect endangered wildlife and restore biodiversity.</p></div><div class="footer-col"><h4>Explore</h4><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a></div><div class="footer-col"><h4>Get Involved</h4><a href="#squads">Join a Squad</a><a href="#pledges">Make a Pledge</a><a href="#volunteer">Volunteer</a><a href="#field-reports">Report Sighting</a></div><div class="footer-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Discord</a></div></div><div class="footer-bottom"><span>© 2026 Animal Population Crisis</span><span>Made with 💚 for wildlife</span></div></div></footer>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/global.js"></script><script src="js/community.js"></script>
+</body>
+</html>

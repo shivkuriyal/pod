@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge Hub — Missions, Hackathon & Leaderboard | Animal Population Crisis</title>
+  <meta name="description" content="Complete wildlife missions, join the conservation hackathon, find species in the treasure hunt, and climb the XP leaderboard.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/challenge-hub.css">
+</head>
+<body>
+  <nav class="main-nav"><a href="index.html" class="nav-logo"><span class="logo-icon">🌍</span> Animal Population <span>Crisis</span></a><div class="nav-links"><a href="index.html">Home</a><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a><a href="community.html">Community</a></div><div class="nav-xp"><span>⚡</span> <span class="xp-val">450</span> XP</div><button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button></nav>
+
+  <!-- Hero -->
+  <section class="challenge-hero">
+    <div class="container">
+      <span class="badge badge-gold">🎮 GAMIFIED CONSERVATION</span>
+      <h1>Challenge <span class="text-gradient">Hub</span></h1>
+      <p>Complete missions, earn XP, climb the leaderboard, and win real prizes while protecting wildlife.</p>
+      <!-- Quick nav pills -->
+      <div class="hub-pills">
+        <a href="#missions" class="hub-pill">🎯 Missions</a>
+        <a href="#leaderboard" class="hub-pill">🏆 Leaderboard</a>
+        <a href="#treasure" class="hub-pill">🗺️ Treasure Hunt</a>
+        <a href="#hackathon" class="hub-pill">💡 Hackathon</a>
+        <a href="#challenge-week" class="hub-pill">🔥 Challenge Week</a>
+        <a href="#dashboard" class="hub-pill hub-pill-gold">📊 My Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎯 MISSIONS -->
+  <section class="section missions-section" id="missions">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-gold">🎯 WEEKLY MISSIONS</span>
+        <h2>Complete <span class="text-gold">Missions</span>, Earn XP</h2>
+        <p>New missions unlock every Monday. Complete them all for bonus streak XP!</p>
+      </div>
+      <div class="missions-grid" id="missions-grid"></div>
+    </div>
+  </section>
+
+  <!-- 🏆 LEADERBOARD -->
+  <section class="section leaderboard-section" id="leaderboard">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-green">🏆 LIVE RANKINGS</span>
+        <h2>Campus <span class="text-gold">Leaderboard</span></h2>
+        <p>Top conservationists ranked by XP. Can you crack the Top 5 this week?</p>
+      </div>
+      <!-- Top 3 podium -->
+      <div class="podium animate-on-scroll" id="podium"></div>
+      <!-- Full table -->
+      <table class="leaderboard-table animate-on-scroll" id="leaderboard-table">
+        <thead><tr><th>Rank</th><th>Student</th><th>XP</th><th>Level</th><th>Badges</th><th>Progress</th></tr></thead>
+        <tbody id="leaderboard-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 🗺️ TREASURE HUNT -->
+  <section class="section treasure-section" id="treasure">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-gold">🗺️ CAMPUS TREASURE HUNT</span>
+        <h2>Find Hidden <span class="text-gold">Species</span></h2>
+        <p>QR codes are hidden all over campus. Find them, scan them, and collect stamps in your Wildlife Passport!</p>
+      </div>
+      <div class="treasure-layout">
+        <div>
+          <div class="campus-map" id="treasure-map"></div>
+          <p style="margin-top:1rem; font-size:0.85rem; color:var(--text-muted);">📍 Click markers on the map to discover species hidden around campus</p>
+        </div>
+        <div class="passport-card">
+          <div class="passport-header"><span style="font-size:2rem;">📘</span><div><h3>Wildlife Passport</h3><p style="font-size:0.8rem; color:var(--text-muted);">Collect all 8 stamps to earn the Explorer badge!</p></div></div>
+          <div style="margin-bottom:1rem;"><div class="progress-bar"><div class="progress-fill" id="passport-progress" style="width:37%"></div></div><p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem;"><span id="stamps-count">3</span>/8 stamps collected</p></div>
+          <div class="passport-stamps" id="passport-stamps"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💡 HACKATHON -->
+  <section class="section hackathon-section" id="hackathon">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-coral">💡 CONSERVATION HACKATHON</span>
+        <h2>Build Solutions for <span class="text-coral">Wildlife</span></h2>
+        <p>Form a team, pick a real conservation problem, build a solution, and pitch to expert judges. ₹50,000 in prizes!</p>
+      </div>
+      <div class="hack-layout">
+        <div>
+          <h3 style="margin-bottom:1rem;">📋 Problem Statements</h3>
+          <div class="problem-cards" id="problem-cards"></div>
+        </div>
+        <div class="hack-sidebar">
+          <div class="card">
+            <h3 style="margin-bottom:0.5rem;">📝 Register Your Team</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">Join 12 teams already registered!</p>
+            <div class="form-group"><label>Team Name</label><input class="form-input" id="hack-team" placeholder="e.g. Wild Guardians"></div>
+            <div class="form-group"><label>Members (comma separated)</label><input class="form-input" id="hack-members" placeholder="e.g. Aarav, Priya, Rahul"></div>
+            <div class="form-group"><label>Problem Statement</label><select class="form-input" id="hack-problem"><option value="">Select a problem...</option></select></div>
+            <button class="btn btn-primary" style="width:100%" onclick="registerHackTeam()">🚀 Register Team (+100 XP)</button>
+            <div id="hack-confirm" style="display:none; text-align:center; margin-top:1rem; padding:1rem; border-radius:var(--radius-md); background:rgba(45,106,79,0.2); border:1px solid var(--forest-green);">
+              <span style="font-size:2rem;">🎉</span><p style="margin-top:0.5rem; font-weight:600; color:var(--forest-green-light);">Team Registered! Good luck!</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top:1rem;">
+            <h4 style="margin-bottom:1rem;">🏆 Prize Pool</h4>
+            <div class="prize-row"><span>🥇 1st Place</span><span class="prize-val">₹25,000 + Safari</span></div>
+            <div class="prize-row"><span>🥈 2nd Place</span><span class="prize-val">₹15,000 + Merch</span></div>
+            <div class="prize-row"><span>🥉 3rd Place</span><span class="prize-val">₹10,000 + Cert</span></div>
+            <div class="prize-row"><span>🎖️ Best Idea</span><span class="prize-val">₹5,000 + Mentorship</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔥 CHALLENGE WEEK -->
+  <section class="section challenge-week-section" id="challenge-week">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-coral">🔥 CHALLENGE WEEK</span>
+        <h2>7-Day <span class="text-gradient">Conservation Streak</span></h2>
+        <p>Complete one task every day for 7 days. Build your streak for exclusive rewards!</p>
+      </div>
+      <div class="countdown-display" id="countdown-display">
+        <div class="countdown-item"><div class="countdown-num" id="cd-days">03</div><div class="countdown-label">Days</div></div>
+        <div class="countdown-item"><div class="countdown-num" id="cd-hours">14</div><div class="countdown-label">Hours</div></div>
+        <div class="countdown-item"><div class="countdown-num" id="cd-mins">22</div><div class="countdown-label">Mins</div></div>
+        <div class="countdown-item"><div class="countdown-num" id="cd-secs">45</div><div class="countdown-label">Secs</div></div>
+      </div>
+      <div class="streak-tracker animate-on-scroll" id="streak-tracker"></div>
+      <h3 style="text-align:center;margin:2rem 0 1rem;">🎁 Streak Rewards</h3>
+      <div class="prizes-grid animate-on-scroll" id="prizes-grid"></div>
+    </div>
+  </section>
+
+  <!-- 📊 DASHBOARD (after events/challenge content) -->
+  <section class="section dashboard-section" id="dashboard">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-ice">📊 MY DASHBOARD</span>
+        <h2>Your <span class="text-ice">Conservation Profile</span></h2>
+        <p>Track your XP, badges, missions completed, and overall impact at a glance.</p>
+      </div>
+      <div class="dashboard-grid animate-on-scroll">
+        <!-- XP & Level card -->
+        <div class="dash-card dash-xp-card">
+          <div class="dash-card-header">⚡ XP & Level</div>
+          <div class="dash-level" id="dash-level-display">Level 5</div>
+          <div class="dash-xp-num" id="dash-xp-num">450 XP</div>
+          <div class="dash-xp-label">Next level: <span id="dash-xp-next">50 XP to go</span></div>
+          <div class="progress-bar" style="margin-top:1rem;">
+            <div class="progress-fill" id="dash-xp-bar" style="width:45%"></div>
+          </div>
+          <div class="dash-rank">🏆 Campus Rank: <strong id="dash-rank">#12</strong></div>
+        </div>
+
+        <!-- Badges -->
+        <div class="dash-card">
+          <div class="dash-card-header">🎖️ My Badges</div>
+          <div class="dash-badges" id="dash-badges">
+            <span class="dash-badge earned" title="Nature Explorer">🌿</span>
+            <span class="dash-badge earned" title="Stargazer">🔭</span>
+            <span class="dash-badge earned" title="Wildlife Watcher">🦁</span>
+            <span class="dash-badge locked" title="Locked">🔒</span>
+            <span class="dash-badge locked" title="Locked">🔒</span>
+            <span class="dash-badge locked" title="Locked">🔒</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;">3 / 12 badges unlocked</div>
+        </div>
+
+        <!-- Mission progress -->
+        <div class="dash-card">
+          <div class="dash-card-header">🎯 Mission Progress</div>
+          <div class="dash-mission-stat" id="dash-missions-done">2 / 6 completed this week</div>
+          <div class="dash-mission-list" id="dash-mission-list">
+            <div class="dml-item completed">✅ Knowledge Seeker</div>
+            <div class="dml-item completed">✅ Explorer</div>
+            <div class="dml-item pending">⏳ Photo Safari</div>
+            <div class="dml-item pending">⏳ Green Pledge</div>
+            <div class="dml-item pending">⏳ Team Player</div>
+            <div class="dml-item pending">⏳ Watchdog</div>
+          </div>
+        </div>
+
+        <!-- Impact numbers -->
+        <div class="dash-card dash-impact-card">
+          <div class="dash-card-header">🌍 My Impact</div>
+          <div class="dash-impact-grid">
+            <div class="di-item"><div class="di-num">3</div><div class="di-label">Stamps Collected</div></div>
+            <div class="di-item"><div class="di-num">2</div><div class="di-label">Missions Done</div></div>
+            <div class="di-item"><div class="di-num">1</div><div class="di-label">Events Attended</div></div>
+            <div class="di-item"><div class="di-num">450</div><div class="di-label">Total XP</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>🌍 Animal Population Crisis</h3><p>A student-led campaign to protect endangered wildlife and restore biodiversity.</p></div><div class="footer-col"><h4>Explore</h4><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a></div><div class="footer-col"><h4>Get Involved</h4><a href="community.html">Join a Squad</a><a href="community.html">Make a Pledge</a><a href="community.html">Volunteer</a></div><div class="footer-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Discord</a></div></div><div class="footer-bottom"><span>© 2026 Animal Population Crisis</span><span>Made with 💚 for wildlife</span></div></div></footer>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/global.js"></script><script src="js/challenge-hub.js"></script>
+</body>
+</html>

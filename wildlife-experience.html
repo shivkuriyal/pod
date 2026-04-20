@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Experience — Endangered Animals, Safari & Habitats | Animal Population Crisis</title>
+  <meta name="description" content="Deep-dive into endangered species, explore 360° habitats, see stunning wildlife photography, and book safaris.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/wildlife-experience.css">
+</head>
+<body>
+  <nav class="main-nav"><a href="index.html" class="nav-logo"><span class="logo-icon">🌍</span> Animal Population <span>Crisis</span></a><div class="nav-links"><a href="index.html">Home</a><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a><a href="community.html">Community</a></div><div class="nav-xp"><span>⚡</span> <span class="xp-val">450</span> XP</div><button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button></nav>
+
+  <!-- Hero -->
+  <section class="wildlife-hero">
+    <div class="container">
+      <span class="badge badge-coral">🚨 WILDLIFE IN CRISIS</span>
+      <h1>Meet the Animals <span class="text-gradient">We're Losing</span></h1>
+      <p>Explore endangered species, understand their habitats, and see how drastically their world has changed. Knowledge is the first step to action.</p>
+      <div class="hero-fun-strip">
+        <div class="fun-stat"><span class="fun-emoji">🐘</span><span>50,000 Asian elephants left</span></div>
+        <div class="fun-stat"><span class="fun-emoji">🐅</span><span>4,500 tigers alive</span></div>
+        <div class="fun-stat"><span class="fun-emoji">🦏</span><span>27,000 rhinos remain</span></div>
+        <div class="fun-stat"><span class="fun-emoji">🦁</span><span>20,000 lions in the wild</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔴 ENDANGERED SPECIES DEEP DIVES -->
+  <section class="section endangered-section" id="endangered">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-coral">🔴 ENDANGERED PROFILES</span>
+        <h2>Animals <span class="text-coral">Running Out of Time</span></h2>
+        <p>Click any species to see its full story — where it lives, what it eats, and how close it is to disappearing forever.</p>
+      </div>
+
+      <!-- Species tabs -->
+      <div class="species-nav animate-on-scroll" id="species-nav">
+        <button class="sp-nav-btn active" onclick="showSpeciesProfile(this,0)">🐅 Bengal Tiger</button>
+        <button class="sp-nav-btn" onclick="showSpeciesProfile(this,1)">🐘 Asian Elephant</button>
+        <button class="sp-nav-btn" onclick="showSpeciesProfile(this,2)">🦌 Spotted Deer</button>
+        <button class="sp-nav-btn" onclick="showSpeciesProfile(this,3)">🦊 Red Fox</button>
+        <button class="sp-nav-btn" onclick="showSpeciesProfile(this,4)">🦏 Indian Rhino</button>
+      </div>
+
+      <!-- Profile panel -->
+      <div class="species-profile animate-on-scroll" id="species-profile-panel">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 📸 WILDLIFE GALLERY -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-green">📸 WILDLIFE GALLERY</span>
+        <h2>See Them in <span class="text-gold">Their World</span></h2>
+        <p>Click any photo to view it full screen. These animals need wild spaces — not zoo cages.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item animate-on-scroll" onclick="openLightbox('assets/images/elephant-wildlife.png','🐘 Asian Elephant — Only 50,000 remain in the wild')">
+          <img src="assets/images/elephant-wildlife.png" alt="Asian Elephant">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🐘</span><p>Asian Elephant</p><span class="overlay-status status-endangered">Endangered</span></div></div>
+          <div class="gallery-badge">🐘</div>
+        </div>
+        <div class="gallery-item animate-on-scroll" onclick="openLightbox('assets/images/deer-wildlife.png','🦌 Spotted Deer — Vital prey for tigers, now fragmented')">
+          <img src="assets/images/deer-wildlife.png" alt="Spotted Deer">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🦌</span><p>Spotted Deer</p><span class="overlay-status status-vulnerable">Vulnerable</span></div></div>
+          <div class="gallery-badge">🦌</div>
+        </div>
+        <div class="gallery-item animate-on-scroll" onclick="openLightbox('assets/images/fox-wildlife.png','🦊 Red Fox — Losing habitat to cities every year')">
+          <img src="assets/images/fox-wildlife.png" alt="Red Fox">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🦊</span><p>Red Fox</p><span class="overlay-status status-vulnerable">Near Threatened</span></div></div>
+          <div class="gallery-badge">🦊</div>
+        </div>
+        <div class="gallery-item animate-on-scroll" onclick="openLightbox('assets/images/hero-tiger.png','🐅 Bengal Tiger — 4,500 left. Poaching kills 100/year')">
+          <img src="assets/images/hero-tiger.png" alt="Bengal Tiger">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🐅</span><p>Bengal Tiger</p><span class="overlay-status status-endangered">Endangered</span></div></div>
+          <div class="gallery-badge">🐅</div>
+        </div>
+        <div class="gallery-item gallery-wide animate-on-scroll" onclick="openLightbox('assets/images/safari-wildlife.png','🌍 African Safari — The Great Migration, threatened by climate change')">
+          <img src="assets/images/safari-wildlife.png" alt="African Safari">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🌍</span><p>African Safari</p><span class="overlay-status" style="background:rgba(168,218,220,0.2);color:var(--ice-blue)">Wild & Free</span></div></div>
+          <div class="gallery-badge">🌍</div>
+        </div>
+        <div class="gallery-item animate-on-scroll" onclick="openLightbox('assets/images/ocean-reef.png','🐠 Coral Reef — 50% of the world\'s reefs have died since 1950')">
+          <img src="assets/images/ocean-reef.png" alt="Coral Reef">
+          <div class="overlay"><div class="overlay-content"><span class="overlay-emoji">🐠</span><p>Coral Reef</p><span class="overlay-status status-critical">Critical</span></div></div>
+          <div class="gallery-badge">🌊</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner"><img id="lightbox-img" src="" alt=""><p id="lightbox-caption"></p><button class="lightbox-close" onclick="closeLightbox()">✕</button></div>
+  </div>
+
+  <!-- 🌐 Habitat Explorer -->
+  <section class="section immersion-section" id="immersion">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-ice">🌐 HABITAT EXPLORER</span>
+        <h2>Explore Their <span class="text-ice">Habitats</span></h2>
+        <p>Switch between ecosystems to see what animals live there, what threatens them, and key conservation facts.</p>
+      </div>
+      <div class="habitat-pills animate-on-scroll">
+        <button class="habitat-pill active" onclick="selectHabitat(this,'rainforest')">🌴 Rainforest</button>
+        <button class="habitat-pill" onclick="selectHabitat(this,'savanna')">🌾 Savanna</button>
+        <button class="habitat-pill" onclick="selectHabitat(this,'ocean')">🌊 Ocean</button>
+        <button class="habitat-pill" onclick="selectHabitat(this,'arctic')">🧊 Arctic</button>
+        <button class="habitat-pill" onclick="selectHabitat(this,'wetland')">🏞️ Wetlands</button>
+      </div>
+      <div class="viewer-container" id="viewer-container"></div>
+    </div>
+  </section>
+
+  <!-- 🚙 Safari Booking -->
+  <section class="section safari-section" id="safari">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="badge badge-green">🌿 BOOK A SAFARI</span>
+        <h2>Your <span class="text-gold">Wildlife Safari</span> Awaits</h2>
+        <p>See these animals in their natural habitat. 95% of past visitors say it changed their perspective on conservation forever.</p>
+      </div>
+      <div class="safari-layout">
+        <div class="safari-info animate-on-scroll">
+          <div class="safari-fun-cards">
+            <div class="safari-fun-card"><span>🚙</span><h4>Guided Jeep Tours</h4><p>Expert naturalists lead you</p></div>
+            <div class="safari-fun-card"><span>📸</span><h4>Photography Sessions</h4><p>Professional wildlife shooting</p></div>
+            <div class="safari-fun-card"><span>🏕️</span><h4>Night Camps</h4><p>Camp under the stars</p></div>
+            <div class="safari-fun-card"><span>🎓</span><h4>Conservation Talks</h4><p>Learn from park rangers</p></div>
+          </div>
+          <div class="testimonial-mini">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"Seeing a tiger in the wild completely changed my perspective. I came back a different person."</p>
+            <div class="mini-author">— Riya Sharma, 3rd Year Environmental Science</div>
+          </div>
+        </div>
+        <div class="animate-on-scroll">
+          <div class="booking-form" id="booking-form">
+            <h3>📅 Book Your Spot</h3>
+            <p style="font-size:0.85rem;color:var(--coral-red);margin-bottom:1.5rem;font-weight:600;">🔥 Only 8 spots remaining this month!</p>
+            <div class="form-group"><label>👤 Your Name</label><input class="form-input" id="book-name" placeholder="Enter your full name"></div>
+            <div class="form-row">
+              <div class="form-group"><label>📅 Safari Date</label><input class="form-input" id="book-date" type="date"></div>
+              <div class="form-group"><label>👥 Group Size</label><select class="form-input" id="book-group"><option>Solo (1)</option><option>Duo (2)</option><option>Small group (3–4)</option><option>Gang (5+)</option></select></div>
+            </div>
+            <div class="form-group"><label>🦁 Choose Your Safari</label>
+              <div class="safari-picker" id="safari-picker">
+                <div class="safari-option active" onclick="pickSafari(this,'Jim Corbett — Tiger Safari')"><span>🐅</span><span>Tiger Safari</span></div>
+                <div class="safari-option" onclick="pickSafari(this,'Kaziranga — Rhino Trail')"><span>🦏</span><span>Rhino Trail</span></div>
+                <div class="safari-option" onclick="pickSafari(this,'Periyar — Elephant Reserve')"><span>🐘</span><span>Elephant Park</span></div>
+                <div class="safari-option" onclick="pickSafari(this,'Gir — Asiatic Lion')"><span>🦁</span><span>Lion Reserve</span></div>
+              </div>
+            </div>
+            <button class="btn btn-gold" style="width:100%;font-size:1rem;" onclick="bookSafari()">🚀 Confirm My Safari! (+50 XP)</button>
+          </div>
+          <div class="booking-confirmed" id="booking-confirmed">
+            <div class="confetti-burst" id="confetti-burst"></div>
+            <div class="check-icon">✓</div>
+            <h3>You're going on Safari! 🎉</h3>
+            <p id="booking-details" style="margin-top:0.5rem;font-size:0.9rem;color:var(--text-secondary);"></p>
+            <div class="xp-earned-banner">+50 XP Earned! ⚡</div>
+            <button class="btn btn-secondary" style="margin-top:1rem;" onclick="resetBooking()">Book Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>🌍 Animal Population Crisis</h3><p>A student-led campaign to protect endangered wildlife and restore biodiversity.</p></div><div class="footer-col"><h4>Explore</h4><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a></div><div class="footer-col"><h4>Get Involved</h4><a href="community.html">Join a Squad</a><a href="community.html">Make a Pledge</a><a href="community.html">Volunteer</a></div><div class="footer-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Discord</a></div></div><div class="footer-bottom"><span>© 2026 Animal Population Crisis</span><span>Made with 💚 for wildlife</span></div></div></footer>
+  <script src="js/global.js"></script><script src="js/wildlife-experience.js"></script>
+</body>
+</html>

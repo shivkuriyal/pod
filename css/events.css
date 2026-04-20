@@ -1,0 +1,179 @@
+/* ===== EVENTS PAGE STYLES ===== */
+
+.events-hero {
+  padding: 8rem 0 4rem;
+  background: linear-gradient(180deg, var(--deep-jungle-dark), var(--dark-bg));
+  text-align: center;
+}
+.events-hero h1 { margin-bottom: 1rem; }
+
+/* Calendar */
+.calendar-section { background: var(--dark-bg); }
+.calendar-container {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); overflow: hidden;
+}
+.calendar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 2rem; border-bottom: 1px solid var(--card-border);
+}
+.calendar-header h3 { font-size: 1.3rem; }
+.cal-nav { display: flex; gap: 0.5rem; }
+.cal-nav button {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--card-border);
+  color: var(--text-primary); display: flex; align-items: center;
+  justify-content: center; transition: var(--transition-fast);
+}
+.cal-nav button:hover { background: rgba(45,106,79,0.2); border-color: var(--forest-green); }
+.calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  padding: 1rem;
+}
+.cal-day-header {
+  padding: 0.8rem; text-align: center;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text-muted);
+}
+.cal-day {
+  padding: 0.5rem 0.4rem; text-align: center; min-height: 90px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  transition: var(--transition-fast); position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+}
+.cal-day:hover { background: rgba(45,106,79,0.1); }
+.cal-day .day-number { font-size: 0.9rem; font-weight: 500; }
+.cal-day.today { background: rgba(45,106,79,0.15); }
+.cal-day.today .day-number { color: var(--forest-green-light); font-weight: 700; }
+.cal-day.has-event { cursor: pointer; }
+.cal-day.empty { opacity: 0.3; pointer-events: none; }
+
+/* Event labels inside calendar cells */
+.cal-event-label {
+  font-size: 0.6rem; font-weight: 600; line-height: 1.2;
+  padding: 0.15rem 0.35rem; border-radius: 4px; text-align: center;
+  max-width: 100%; word-break: break-word; margin-top: 0.1rem;
+}
+.cal-event-hunt     { background: rgba(244,162,97,0.25); color: var(--amber-gold); }
+.cal-event-workshop { background: rgba(45,106,79,0.25);  color: var(--forest-green-light); }
+.cal-event-hackathon{ background: rgba(230,57,70,0.2);   color: var(--coral-red); }
+.cal-event-talk     { background: rgba(168,218,220,0.2); color: var(--ice-blue); }
+
+/* Event Cards */
+.upcoming-section { background: var(--deep-jungle-dark); }
+.events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.event-card {
+  padding: 2rem; border-radius: var(--radius-lg);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  transition: var(--transition-med); position: relative; overflow: hidden;
+}
+.event-card:hover { transform: translateY(-5px); border-color: rgba(168,218,220,0.3); }
+.event-card .event-date {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  text-align: center; padding: 0.5rem 0.8rem;
+  background: rgba(244,162,97,0.15); border-radius: var(--radius-sm);
+  border: 1px solid rgba(244,162,97,0.3);
+}
+.event-date .month { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: var(--amber-gold); }
+.event-date .day { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--amber-gold); }
+.event-card .event-type {
+  display: inline-block; padding: 0.2rem 0.6rem; border-radius: 50px;
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.type-workshop { background: rgba(45,106,79,0.2); color: var(--forest-green-light); }
+.type-talk { background: rgba(168,218,220,0.2); color: var(--ice-blue); }
+.type-hunt { background: rgba(244,162,97,0.2); color: var(--amber-gold); }
+.type-hackathon { background: rgba(230,57,70,0.2); color: var(--coral-red); }
+.event-card h3 { margin-bottom: 0.5rem; padding-right: 4rem; }
+.event-card .event-meta { display: flex; gap: 1.5rem; margin: 1rem 0; font-size: 0.85rem; color: var(--text-muted); }
+.event-card .event-meta span { display: flex; align-items: center; gap: 0.3rem; }
+.event-actions { display: flex; gap: 0.8rem; margin-top: 1rem; }
+
+/* QR Check-in */
+.qr-section { background: var(--dark-bg); }
+.qr-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.qr-display {
+  text-align: center; padding: 3rem;
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+}
+.qr-code-box {
+  width: 200px; height: 200px; margin: 1.5rem auto;
+  background: white; border-radius: var(--radius-md);
+  padding: 1rem; display: flex; align-items: center; justify-content: center;
+}
+.qr-code-box canvas { max-width: 100%; max-height: 100%; }
+.qr-event-name { font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem; }
+.checkin-info h3 { margin-bottom: 1rem; }
+.checkin-steps { display: flex; flex-direction: column; gap: 1rem; }
+.checkin-step {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1rem; border-radius: var(--radius-md);
+  background: var(--card-bg); border: 1px solid var(--card-border);
+}
+.step-num {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--forest-green), var(--forest-green-light));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+}
+.checkin-step h4 { font-size: 0.95rem; margin-bottom: 0.2rem; }
+.checkin-step p { font-size: 0.8rem; }
+
+/* Passport Integration */
+.passport-section { background: var(--deep-jungle-dark); }
+.passport-display {
+  max-width: 600px; margin: 0 auto;
+  padding: 2.5rem; border-radius: var(--radius-xl);
+  background: linear-gradient(145deg, rgba(107,66,38,0.4), rgba(27,67,50,0.3));
+  border: 2px solid var(--earth-brown); position: relative;
+}
+.passport-display::before {
+  content: '🛂 WILDLIFE PASSPORT'; position: absolute; top: -12px; left: 2rem;
+  padding: 0.3rem 1rem; background: var(--earth-brown); border-radius: 50px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; color: var(--off-white);
+}
+.passport-owner { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed rgba(107,66,38,0.5); }
+.passport-avatar {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--forest-green), var(--amber-gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700;
+}
+.passport-stamps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.passport-stamp {
+  aspect-ratio: 1; border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.05); border: 2px dashed rgba(255,255,255,0.15);
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 0.3rem; transition: var(--transition-med);
+}
+.passport-stamp.earned {
+  background: rgba(45,106,79,0.2); border: 2px solid var(--forest-green-light);
+  animation: fadeIn 0.5s ease;
+}
+.passport-stamp .stamp-emoji { font-size: 1.5rem; }
+.passport-stamp .stamp-name { font-size: 0.6rem; color: var(--text-muted); text-align: center; }
+
+/* Attendance Badges */
+.badges-section { background: var(--dark-bg); }
+.badges-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.attendance-badge {
+  text-align: center; padding: 2rem 1rem;
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg); transition: var(--transition-med);
+}
+.attendance-badge:hover { transform: translateY(-5px); }
+.attendance-badge .badge-icon { font-size: 3rem; margin-bottom: 1rem; }
+.attendance-badge.locked { opacity: 0.4; }
+.attendance-badge.locked .badge-icon { filter: grayscale(1); }
+.attendance-badge h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+.attendance-badge p { font-size: 0.75rem; color: var(--text-muted); }
+.badge-unlock-text { font-size: 0.7rem; color: var(--amber-gold); margin-top: 0.5rem; }
+
+@media (max-width: 768px) {
+  .events-grid { grid-template-columns: 1fr; }
+  .qr-layout { grid-template-columns: 1fr; }
+  .badges-grid { grid-template-columns: repeat(2, 1fr); }
+  .passport-stamps-grid { grid-template-columns: repeat(3, 1fr); }
+}

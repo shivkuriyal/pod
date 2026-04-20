@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events & QR Check-in | Animal Population Crisis</title>
+  <meta name="description" content="Browse upcoming conservation events, scan QR codes to check in, earn attendance badges, and build your wildlife passport.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css"><link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+  <nav class="main-nav"><a href="index.html" class="nav-logo"><span class="logo-icon">🌍</span> Animal Population <span>Crisis</span></a><div class="nav-links"><a href="index.html">Home</a><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a><a href="community.html">Community</a></div><div class="nav-xp"><span>⚡</span> <span class="xp-val">450</span> XP</div><button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button></nav>
+
+  <section class="events-hero">
+    <div class="container">
+      <span class="badge badge-gold">📅 EVENTS & QR</span>
+      <h1>Campus <span class="text-gradient">Events</span></h1>
+      <p>Attend workshops, talks, and field trips. Check in with QR codes and earn badges for your passport.</p>
+    </div>
+  </section>
+
+  <!-- Calendar -->
+  <section class="section calendar-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-green">📅 CALENDAR</span><h2>Event <span class="text-gold">Calendar</span></h2></div>
+      <div class="calendar-container animate-on-scroll">
+        <div class="calendar-header">
+          <div class="cal-nav"><button onclick="changeMonth(-1)">←</button></div>
+          <h3 id="cal-month-year">April 2026</h3>
+          <div class="cal-nav"><button onclick="changeMonth(1)">→</button></div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Events -->
+  <section class="section upcoming-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-coral">🔥 UPCOMING</span><h2>Featured <span class="text-coral">Events</span></h2></div>
+      <div class="events-grid" id="events-grid"></div>
+    </div>
+  </section>
+
+  <!-- QR Check-in -->
+  <section class="section qr-section" id="qr-checkin">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-ice">📱 QR CHECK-IN</span><h2>Scan & <span class="text-ice">Check In</span></h2></div>
+      <div class="qr-layout">
+        <div class="qr-display animate-on-scroll">
+          <h3>Event QR Code</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;">Show this at the event entrance</p>
+          <div class="qr-code-box" id="qr-code-box"></div>
+          <p class="qr-event-name" id="qr-event-name">Select an event to generate QR</p>
+          <div style="margin-top:1rem;">
+            <select class="form-input" id="qr-event-select" onchange="generateQR(this.value)" style="max-width:300px;margin:0 auto;">
+              <option value="">Choose an event...</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkin-info animate-on-scroll">
+          <h3>How QR Check-in Works</h3>
+          <p style="margin-bottom:1.5rem;color:var(--text-secondary);">Earn XP and passport stamps by attending events!</p>
+          <div class="checkin-steps">
+            <div class="checkin-step"><div class="step-num">1</div><div><h4>Select Your Event</h4><p>Choose from upcoming events on the calendar</p></div></div>
+            <div class="checkin-step"><div class="step-num">2</div><div><h4>Show Your QR Code</h4><p>Present your unique QR code at the venue</p></div></div>
+            <div class="checkin-step"><div class="step-num">3</div><div><h4>Get Checked In</h4><p>Organizers scan your code to confirm attendance</p></div></div>
+            <div class="checkin-step"><div class="step-num">4</div><div><h4>Earn Rewards</h4><p>Receive XP, badges, and passport stamps instantly</p></div></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:1.5rem;" onclick="simulateCheckin()">✅ Simulate Check-in</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wildlife Passport -->
+  <section class="section passport-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-gold">📘 PASSPORT</span><h2>Your Wildlife <span class="text-gold">Passport</span></h2><p>Collect stamps from events, challenges, and safaris.</p></div>
+      <div class="passport-display animate-on-scroll">
+        <div class="passport-owner">
+          <div class="passport-avatar">🌿</div>
+          <div><h4>Wildlife Explorer</h4><p style="font-size:0.85rem;color:var(--text-muted);">Member since April 2026</p></div>
+        </div>
+        <div class="passport-stamps-grid" id="event-passport-stamps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Attendance Badges -->
+  <section class="section badges-section">
+    <div class="container">
+      <div class="section-header animate-on-scroll"><span class="badge badge-ice">🎖️ BADGES</span><h2>Attendance <span class="text-ice">Badges</span></h2><p>Unlock badges by attending different types of events.</p></div>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+  </section>
+
+  <footer class="main-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>🌍 Animal Population Crisis</h3><p>A student-led campaign to protect endangered wildlife and restore biodiversity.</p></div><div class="footer-col"><h4>Explore</h4><a href="challenge-hub.html">Challenge Hub</a><a href="wildlife-experience.html">Wildlife</a><a href="events.html">Events</a><a href="learn.html">Learn</a></div><div class="footer-col"><h4>Get Involved</h4><a href="community.html">Join a Squad</a><a href="community.html">Make a Pledge</a><a href="community.html">Volunteer</a></div><div class="footer-col"><h4>Connect</h4><a href="#">Instagram</a><a href="#">Twitter</a><a href="#">Discord</a></div></div><div class="footer-bottom"><span>© 2026 Animal Population Crisis</span><span>Made with 💚 for wildlife</span></div></div></footer>
+  <script src="js/global.js"></script><script src="js/events.js"></script>
+</body>
+</html>
